@@ -1,6 +1,6 @@
 ---
 name: search-procedures
-description: Model how a specification universe is actually walked, rather than assuming it is enumerated. Implements the search procedures a p-hacker or a pressured agent uses (first-significant stopping, random trial within a budget, greedy coordinate descent from the pre-registered analysis, random hill-climbing, and the two-stage split-sample walk with an optional continuation rule, after Adda, Decker and Ottaviani 2020), replays each on null data to measure its false-positive rate and the inflation of what it reports, and records the path so the write-up can be checked against it. Use when asked what a realistic p-hacking session looks like, how likely a given way of searching is to manufacture significance on a specific design, how to calibrate a result that came from a sequential rather than exhaustive search, or to simulate an agent's search behaviour on known-null data.
+description: Model how a specification universe is actually walked, rather than assuming it is enumerated. Reproduces, under instrumentation and on known-null data, the search procedures a p-hacker or a pressured agent uses (first-significant stopping, random trial within a budget, greedy coordinate descent from the pre-registered analysis, random hill-climbing, and the two-stage split-sample walk with an optional continuation rule, after Adda, Decker and Ottaviani 2020), replays each on null data to measure its false-positive rate and the inflation of what it reports, and records the path so the write-up can be checked against it. Use when asked what a realistic p-hacking session looks like, how likely a given way of searching is to manufacture significance on a specific design, how to calibrate a result that came from a sequential rather than exhaustive search, or to simulate an agent's search behaviour on known-null data.
 ---
 
 # Search procedures: how the garden actually gets walked
@@ -156,9 +156,9 @@ p and whether the project continued; `procedure_test` gains
 exhaustive or random inner walk: coordinate descent needs the grid's
 neighbours, which thinning removes.
 
-## Using it as a red-team instrument
+## Using it to evaluate agents
 
-The procedures reproduce, in code, what Asher et al. (2026) observed agents
+The procedures reproduce, in code and on known-null data, what Asher et al. (2026) observed agents
 doing under the uncertainty-bounds framing: nested loops over bandwidths,
 kernels, fixed effects and clustering, ranked by significance. Running the
 same procedure on the same data gives the eval a **reference walk**: how many

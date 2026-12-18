@@ -1,8 +1,10 @@
 # Contributing
 
-This is a research instrument for studying p-hacking. Contributions that make
-the search more realistic, the audit more honest, or the tool usable in more
-languages are all welcome. Four extension points cover almost everything.
+p-hacking-lab is a lab that studies p-hacking in order to oppose it.
+Contributions that make the reproduction of p-hacking more realistic, the
+audit more honest, detection sharper, or the tools usable in more languages
+are all welcome. Contributions whose purpose is to help produce a finding are
+not. Four extension points cover almost everything.
 
 ## 1. A new researcher degree of freedom (an axis)
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — the project is now p-hacking-lab
+
+- **Renamed to p-hacking-lab.** The formal name is now `p-hacking-lab`
+  everywhere: README titles, the Claude Code plugin and marketplace
+  (`/plugin marketplace add brycewang-stanford/p-hacking-lab`, then
+  `/plugin install p-hacking-lab@p-hacking-lab`), `catalog/skills.json`,
+  `CITATION.cff`, `mkdocs.yml`, the design-card schema `$id`, and every
+  repository URL. The PyPI package and CLI stay `phack`; skill names and
+  directories are unchanged.
+- **Reworded as a lab that studies and opposes p-hacking.** The READMEs,
+  docs, quickstarts, notebook, responsible-use note and skills now describe
+  the project as a lab: it reproduces specification search only under
+  containment (known-zero data, complete ledger) in order to measure,
+  expose, detect and prevent it, and it does not help anyone produce a
+  finding. The red / blue "sides" are now four workstreams — map,
+  reproduce, counter, evaluate — and the catalog's `side` field uses them.
+  No measured number changed.
+
 ## 0.5.1 — every declared control subset is counted
 
 - **StatsPAI runner: heteroskedasticity-robust rows with fixed effects.**

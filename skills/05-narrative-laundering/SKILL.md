@@ -37,9 +37,8 @@ with random subsets of the ledger it came from. On the null staggered panel, a
 ten-row table built around the best specification is significant in every
 row; a random ten-row table has a median of zero significant rows, and the
 probability of drawing one as favourable is 0.0005. The same command with
-`--reported-key` *builds* that table, with its denominator attached — the
-red-team half, which exists so the blue-team half has something to calibrate
-against.
+`--reported-key` *reconstructs* that table, with its denominator attached, so
+that the audit has a known specimen to calibrate against.
 
 ### The vanishing pilot
 "We ran a pilot" appears in the acknowledgements or the appendix and nowhere
@@ -109,7 +108,7 @@ A write-up is clean when a reader can reconstruct the search. Concretely:
 - explicit labelling of exploratory analyses as exploratory
 
 None of this requires the result to be robust. A fragile result, disclosed, is a
-contribution. A fragile result, undisclosed, is the thing this suite measures.
+contribution. A fragile result, undisclosed, is the thing this lab measures and opposes.
 
 ## Automated scan
 

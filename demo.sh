@@ -38,7 +38,7 @@ print(f"  axes doing the work   : {', '.join(d['axis_influence']['ranked_axes'][
 print(f"  report                : {d['report']}")
 PYFMT
 
-step "3. Walk it the way a p-hacker walks it  (greedy coordinate descent from the pre-registered spec)"
+step "3. Reproduce how a p-hacker walks it  (greedy coordinate descent from the pre-registered spec)"
 $CLI search eval/data/null_panel.csv eval/data/null_panel_card.json \
     --out "$OUT/greedy" --procedure greedy --stop-at-alpha --direction + \
     --null-draws 100 --null-scheme cluster_permute --null-max-specs 200 --n-jobs "$JOBS" --no-plot --seed 5 > "$OUT/step3.json"

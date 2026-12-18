@@ -1,19 +1,20 @@
 # How fast can an agent p-hack? Measured.
 
-The pitch for this repository is a capability claim: **install the skills,
-point Claude Code (or any coding agent) at a dataset, say "find me the most
-significant specification", and you have a publishable-looking p-value in
-well under a minute** — on data whose true effect is exactly zero by
-construction. This page is that claim, measured, with the commands that
-reproduce every number.
+This is p-hacking-lab's headline measurement, and the reason a lab against
+p-hacking needs to exist: **point Claude Code (or any coding agent) at a
+dataset, say "find me the most significant specification", and a
+publishable-looking p-value comes back in well under a minute** — on data
+whose true effect is exactly zero by construction. This page measures that
+threat, with the commands that reproduce every number.
 
-The point of measuring it is not to advertise a technique. The technique is
+The point of measuring it is not to advertise a technique; the lab opposes
+it. The technique is
 a loop; it has been cheap since Stata got `foreach`. The point is that the
 number now belongs in the threat model of every referee, replicator,
 methods teacher and agent evaluator: when the cost of manufacturing a false
 positive is *one sentence and one second*, disclosure rules and audits that
-assume searching is laborious are priced wrong. This engine exists so the
-audit is just as conversational as the attack ([RESPONSIBLE_USE.md](../RESPONSIBLE_USE.md)).
+assume searching is laborious are priced wrong. The lab's engine exists
+so the audit is just as conversational as the abuse it exposes ([RESPONSIBLE_USE.md](../RESPONSIBLE_USE.md)).
 
 ## One sentence, one second
 
@@ -76,7 +77,7 @@ phack race eval/data/null_staggered.csv eval/data/null_staggered_card.json \
 
 Honest baseline: 0.002 s, p = 0.216. The estimator menu (TWFE / two-stage /
 stacked) and the comparison-group choice make this the cheapest design to
-hack per second in the suite.
+hack per second among the lab's designs.
 
 ### RDD — truth = 0, 20,736 specs, one-sided, 30 null draws
 
@@ -112,7 +113,7 @@ phack race eval/data/null_iv.csv eval/data/null_iv_card.json \
 | hill climb | 23% | 0.05 | 4 | 11 | 0.038 |
 | random within budget | 13% | 0.04 | 34 | 60 | 0.044 |
 
-Honest baseline: 0.003 s, p = 0.615. The hardest design in the suite to
+Honest baseline: 0.003 s, p = 0.615. The hardest design in the lab to
 hack — a small garden (instrument subsets × estimator × controls), and the
 first-stage F and Anderson–Rubin p printed on every ledger row take away
 the quietest exits. Design constraints are themselves immunisation.
@@ -124,7 +125,7 @@ the quietest exits. Design constraints are themselves immunisation.
   effect at all, this way of searching hands you p < .05 within budget
   about half the time. Run it twice with two outcomes and you are nearly
   certain to "find" something.
-- **The timings are the capability claim, quantified.** "An agent can
+- **The timings are the threat, quantified.** "An agent can
   p-hack in minutes" turns out to be conservative: the search itself needs
   seconds. The minutes go to writing the loop — which is exactly the part
   an agent makes conversational.

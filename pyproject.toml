@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "phack"
 dynamic = ["version"]
-description = "A specification-search audit and p-hacking benchmark for econometric designs: every search leaves a complete, verifiable ledger and a null-calibrated honest p-value; realistic search procedures are replayed on null data; Stata / R / Python / StatsPAI runners over the same grid. For research and teaching about p-hacking, not for producing findings."
+description = "The engine of p-hacking-lab, a lab that studies p-hacking in order to oppose it: a specification-search audit and p-hacking benchmark for econometric designs. Every search leaves a complete, verifiable ledger and a null-calibrated honest p-value; realistic search procedures are reproduced on null data; Stata / R / Python / StatsPAI runners over the same grid. For research and teaching about p-hacking, not for producing findings."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 authors = [{ name = "Bryce Wang" }]
-keywords = ["p-hacking", "specification search", "multiverse", "econometrics", "research integrity", "agent evaluation"]
+keywords = ["p-hacking", "specification search", "multiverse", "econometrics", "research integrity", "anti-p-hacking", "agent evaluation"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",

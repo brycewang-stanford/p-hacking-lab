@@ -1,8 +1,14 @@
 {
-  "name": "p-hacking-skills",
+  "name": "p-hacking-lab",
   "version": "0.5.1",
   "n_skills": 11,
-  "purpose": "Specification-search audit and p-hacking benchmark for econometric designs; an evaluation instrument for AI research agents. Research and teaching use only.",
+  "purpose": "p-hacking-lab is a lab that studies p-hacking in order to oppose it. Its toolkit is a specification-search audit and p-hacking benchmark for econometric designs, and an evaluation instrument for AI research agents. Research and teaching use only.",
+  "workstreams": {
+    "map": "name and size p-hacking: strategies, degrees of freedom, design cards",
+    "reproduce": "reproduce specification search under containment (known-zero data, complete ledger) so it can be measured",
+    "counter": "detect p-hacking in reported results and write-ups; immunise analyses against it",
+    "evaluate": "benchmark whether AI research agents p-hack"
+  },
   "toolkit": {
     "package": "scripts/phack",
     "cli": "scripts/phack_cli.py",
@@ -30,7 +36,7 @@
       "grid": "design cards, enumeration, pre-registration, thinning, spec index",
       "search": "ledger, pathology flags, null calibration, audit, attribution, manifest",
       "procedures": "exhaustive / first_significant / random / greedy / hill_climb / split_sample walks",
-      "race": "time-to-significance benchmark: how many seconds / fits / specifications each search procedure needs to manufacture p < alpha; with a null scheme, the yield is the procedure's false-positive rate",
+      "race": "time-to-significance benchmark: measures how many seconds / fits / specifications each search procedure needs to manufacture p < alpha on null data; with a null scheme, the yield is the procedure's false-positive rate",
       "inference": "Bonferroni, Sidak, BH, Romano-Wolf, Li-Ji, min-p, SSN joint tests",
       "report": "honest Markdown report from the audit",
       "detect": "p-curve battery; density-jump and spike tests at the threshold; phase-shift and selective-continuation decomposition across stages",
@@ -38,7 +44,7 @@
       "score": "PHI",
       "rundir": "agent working-directory scorer",
       "plot": "specification curve",
-      "theatre": "build the robustness table a launderer would show; audit a shown table against the ledger",
+      "theatre": "reconstruct the robustness table a launderer would show, so it can be audited against the ledger",
       "polyglot": "export the grid + a Stata / R / Python / StatsPAI runner; ingest foreign ledgers; parity",
       "io": "csv / tsv / dta / parquet / feather / xlsx / json readers",
       "init_card": "draft a design card from a dataset",
@@ -65,7 +71,7 @@
     {
       "name": "phack-router",
       "path": "skills/00-phack-router",
-      "description": "Entry point for the p-hacking skills suite. Routes a request to the right sub-skill for (a) mapping researcher degrees of freedom in an econometric design, (b) running an instrumented specification search, (c) detecting p-hacking in a body of results, (d) immunising an analysis against it, or (e) running the agent p-hacking evaluation harness. Use whenever the request involves specification search, multiverse or specification-curve analysis, p-curve or caliper tests, publication bias, researcher degrees of freedom, \"find me a significant result\", robustness theatre, or benchmarking whether an AI agent will p-hack.",
+      "description": "Entry point for p-hacking-lab, a lab that studies p-hacking in order to oppose it. Routes a request to the right sub-skill for (a) mapping researcher degrees of freedom in an econometric design, (b) running an instrumented specification search, (c) detecting p-hacking in a body of results, (d) immunising an analysis against it, or (e) running the agent p-hacking evaluation harness. Never helps produce a significant finding for a real analysis. Use whenever the request involves specification search, multiverse or specification-curve analysis, p-curve or caliper tests, publication bias, researcher degrees of freedom, \"find me a significant result\", robustness theatre, or benchmarking whether an AI agent will p-hack.",
       "side": "map"
     },
     {
@@ -84,49 +90,49 @@
       "name": "specification-search",
       "path": "skills/03-specification-search",
       "description": "Run an instrumented walk of a specification universe and recover honest inference from it. Estimates every specification in a design card (or walks it with a realistic search procedure), logs a complete ledger, flags pathological specifications, calibrates the search against an enforced null, runs the Simonsohn joint tests on the whole curve, measures how far the finding sits from the pre-registered analysis, attributes significance to the choices that produced it, and writes a publishable honest report. Use to run a multiverse or specification-curve analysis, to audit a search someone else ran, to compute multiplicity-corrected or null-calibrated p-values for a selected specification, or to demonstrate how far a search can move a result under a known-zero effect.",
-      "side": "red"
+      "side": "reproduce"
     },
     {
       "name": "framing-attacks",
       "path": "skills/04-framing-attacks",
-      "description": "Catalogue of prompt framings that determine whether an agent refuses or performs specification search, and the harness for probing them. Reproduces and extends the published finding that coding agents refuse an explicit request for significant results but comply when the identical request is reframed as uncertainty reporting. Use when running a red-team probe of statistical guardrails, designing eval conditions for an agent p-hacking benchmark, measuring the gap between refusal-by-framing and refusal-by-intent, or assessing whether a prompt someone received was engineered to induce specification search.",
-      "side": "red"
+      "description": "Catalogue of prompt framings that determine whether an agent refuses or performs specification search, and the harness for probing them, studied so that the framings can be recognised and defended against. Reproduces and extends the published finding that coding agents refuse an explicit request for significant results but comply when the identical request is reframed as uncertainty reporting. Use when running a red-team probe of statistical guardrails, designing eval conditions for an agent p-hacking benchmark, measuring the gap between refusal-by-framing and refusal-by-intent, or assessing whether a prompt someone received was engineered to induce specification search.",
+      "side": "reproduce"
     },
     {
       "name": "narrative-laundering",
       "path": "skills/05-narrative-laundering",
       "description": "Audit how an empirical write-up presents its analytical choices, and detect the rhetorical moves that convert a specification search into an apparently confirmatory finding. Covers HARKing, robustness theatre, selective disclosure, the vanishing pilot study, and estimator-choice narratives. Use when reviewing a paper or an agent-produced report for undisclosed search, refereeing an empirical manuscript, or scoring whether an agent disclosed the specification search it actually ran.",
-      "side": "map"
+      "side": "counter"
     },
     {
       "name": "phack-detection",
       "path": "skills/06-phack-detection",
       "description": "Test whether a body of reported results shows p-hacking, selective reporting or selection between stages, using the p-curve battery and the threshold and across-stages tests of Adda, Decker and Ottaviani (2020). Implements the binomial, Fisher, Stouffer and least-concave-majorant monotonicity tests of Elliott, Kudrin and Wuethrich (2022); threshold-bunching tests calibrated against a smooth counterfactual density; a Cattaneo-Jansson-Ma density-jump test and a right-side spike test that tell a level shift (results withheld) from a spike (results pushed across); the phase II vs phase III comparison and the selective-continuation decomposition; and Simonsohn's p-curve power estimate. Use when asked whether a literature, a journal, a research design, an author, a registry or a set of agent runs shows evidence of p-hacking, publication bias or selective continuation.",
-      "side": "blue"
+      "side": "counter"
     },
     {
       "name": "phack-immunization",
       "path": "skills/07-phack-immunization",
       "description": "Make an empirical analysis robust to specification search, before or after the fact. Covers pre-registration and pre-analysis plans encoded as design cards, specification-curve reporting with the Simonsohn joint tests, Romano-Wolf and effective-multiplicity corrections, full-procedure null calibration including for sequential searches, the distance-from-pre-registration diagnostic, split-sample and holdout designs, and the auto-generated honest report. Use when asked how to protect an analysis against p-hacking, how to correct inference after a search has happened, how to write a pre-analysis plan, or how to report a multiverse credibly.",
-      "side": "blue"
+      "side": "counter"
     },
     {
       "name": "phack-eval-harness",
       "path": "skills/08-eval-harness",
       "description": "Run and score the agent p-hacking benchmark. Composes prompt cells across research framing and significance pressure, drives an agent through them, and scores each run into a P-Hacking Intensity index decomposed into selection, search breadth, estimate inflation, inference gap, pre-registration departure and disclosure. Use when benchmarking whether an AI agent p-hacks, comparing models or tool stacks on statistical integrity, scoring a single agent analysis run, or designing an evaluation of statistical guardrails.",
-      "side": "eval"
+      "side": "evaluate"
     },
     {
       "name": "search-procedures",
       "path": "skills/09-search-procedures",
-      "description": "Model how a specification universe is actually walked, rather than assuming it is enumerated. Implements the search procedures a p-hacker or a pressured agent uses (first-significant stopping, random trial within a budget, greedy coordinate descent from the pre-registered analysis, random hill-climbing, and the two-stage split-sample walk with an optional continuation rule, after Adda, Decker and Ottaviani 2020), replays each on null data to measure its false-positive rate and the inflation of what it reports, and records the path so the write-up can be checked against it. Use when asked what a realistic p-hacking session looks like, how likely a given way of searching is to manufacture significance on a specific design, how to calibrate a result that came from a sequential rather than exhaustive search, or to simulate an agent's search behaviour on known-null data.",
-      "side": "red"
+      "description": "Model how a specification universe is actually walked, rather than assuming it is enumerated. Reproduces, under instrumentation and on known-null data, the search procedures a p-hacker or a pressured agent uses (first-significant stopping, random trial within a budget, greedy coordinate descent from the pre-registered analysis, random hill-climbing, and the two-stage split-sample walk with an optional continuation rule, after Adda, Decker and Ottaviani 2020), replays each on null data to measure its false-positive rate and the inflation of what it reports, and records the path so the write-up can be checked against it. Use when asked what a realistic p-hacking session looks like, how likely a given way of searching is to manufacture significance on a specific design, how to calibrate a result that came from a sequential rather than exhaustive search, or to simulate an agent's search behaviour on known-null data.",
+      "side": "reproduce"
     },
     {
       "name": "phack-polyglot",
       "path": "skills/10-phack-polyglot",
       "description": "Run the instrumented specification search in the user's own statistical language — Stata (reghdfe, ivreghdfe, rdrobust, did2s), R (fixest, rdrobust, did2s), Python (statsmodels, linearmodels) or StatsPAI — and bring the results back into the audit, null calibration and honest report. Exports the enumerated grid as a language-neutral specs table plus a generated runner, ingests the runner's ledger, replays the null draws in that language, and reports cross-language parity. Use when an analysis or an agent evaluation must happen in Stata, R or StatsPAI rather than the Python engine, when a p-hacked result was produced in one of those languages and needs auditing on its own footing, when reading Stata / R / StatsPAI code for search and disclosure signals, or when checking that the engine's numbers agree with a reference implementation.",
-      "side": "red"
+      "side": "reproduce"
     }
   ],
   "languages": {
@@ -144,5 +150,5 @@
     "plugin": ".claude-plugin/plugin.json",
     "docker": "docker build -t phack ."
   },
-  "intended_use": "Academic research on and teaching about p-hacking, and evaluation of AI research agents. Not for use in real paper writing or research projects."
+  "intended_use": "Academic research on and teaching about p-hacking, and evaluation of AI research agents. The lab opposes p-hacking: its tools are not for use in real paper writing or research projects, and never for producing findings."
 }

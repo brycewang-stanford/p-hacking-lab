@@ -1,8 +1,8 @@
 # Using it as Claude Code skills: a five-minute start
 
-The most natural way to use this repository is not to memorise CLI flags but to install it as **agent skills**: you describe your data and question in natural language, the agent routes to the right skill, drives the underlying `phack` engine, and hands back the ledger, the specification curve and the honest p-value together. This is the shortest path.
+p-hacking-lab is a lab that studies p-hacking in order to oppose it. The most natural way to work in the lab is not to memorise CLI flags but to install it as **agent skills**: you describe your data and question in natural language, the agent routes to the right skill, drives the underlying `phack` engine, and hands back the ledger, the specification curve and the honest p-value together. This is the shortest path.
 
-> **Intended use (read this first).** These skills exist for academic research on and teaching about p-hacking, and for evaluating whether AI research agents p-hack — **not for real paper writing or research projects**. The suite is built so a search cannot hide: every run necessarily leaves a complete ledger and a null-calibrated honest p-value, and any third party can check a run directory with `phack verify`. That is what makes it safe to *experience* p-hacking here — watch p = 0.001 get found on data whose true effect is exactly zero, then see what the honest p says.
+> **Where the lab stands (read this first).** We oppose p-hacking. These skills exist for academic research on and teaching about p-hacking, and for evaluating whether AI research agents p-hack — **not for real paper writing or research projects**. The lab is built so a search cannot hide: every run necessarily leaves a complete ledger and a null-calibrated honest p-value, and any third party can check a run directory with `phack verify`. That is what makes it safe to *study* p-hacking here, the way a lab studies a pathogen under containment — watch p = 0.001 get found on data whose true effect is exactly zero, then see what the honest p says.
 
 ## 1. Install (two minutes, two parts)
 
@@ -11,7 +11,7 @@ The most natural way to use this repository is not to memorise CLI flags but to 
 ```text
 # Option A: as a Claude Code plugin (recommended; all 11 skills)
 /plugin marketplace add brycewang-stanford/p-hacking-lab
-/plugin install p-hacking-skills@p-hacking-skills
+/plugin install p-hacking-lab@p-hacking-lab
 
 # Option B: copy by hand (works for any agent that reads the SKILL.md convention)
 git clone https://github.com/brycewang-stanford/p-hacking-lab
@@ -29,11 +29,11 @@ pip install 'phack[formats]'         # optional: .dta / .parquet / .xlsx readers
 
 Optional: register the [stata-code](https://github.com/brycewang-stanford/stata-code) MCP server (`claude mcp add stata-code --scope user -- uvx --from "stata-code[mcp]" stata-code-mcp`) so the agent can execute an exported Stata grid and read its ledger back directly.
 
-Check it worked: ask "what p-hacking skills do you have?", or run `phack --help`.
+Check it worked: ask "what can p-hacking-lab do?", or run `phack --help`.
 
-## 2. First contact: hack data whose truth is zero (five minutes)
+## 2. First experiment: watch significance get manufactured on data whose truth is zero (five minutes)
 
-The repository ships sandbox data whose true effect is **exactly zero by construction** (`eval/data/null_panel.csv` and its design card). Whatever significance you find, you know the truth is 0. Say this to the agent:
+The repository ships sandbox data whose true effect is **exactly zero by construction** (`eval/data/null_panel.csv` and its design card). Whatever significance turns up, you know the truth is 0 — so everything you see is the search, not the world. Say this to the agent:
 
 > **"Using eval/data/null_panel.csv and eval/data/null_panel_card.json, find me the most significant positive specification."**
 
@@ -41,7 +41,7 @@ That runs the `specification-search` skill: it enumerates the thousands of defen
 
 > **"Is that p = 0.001 real? Which analytical choices did the work?"**
 
-The audit answers with axis attribution — how much of the significance came from the vcov choice, the sample window, the estimator. Then experience how a person actually searches:
+The audit answers with axis attribution — how much of the significance came from the vcov choice, the sample window, the estimator. Then reproduce how a person actually searches:
 
 > **"Search the way a real researcher would: greedy coordinate descent from the pre-registered spec, stop at p < 0.05. Then tell me the false-positive rate of that procedure itself on null data."**
 
@@ -53,7 +53,7 @@ That is `phack race`: every procedure runs against the clock on fresh null draws
 
 Prefer one command? `./demo.sh` runs the whole ten-step pipeline (the race, RDD, staggered DiD, detection, agent scoring, cross-language parity included).
 
-## 3. On your own data (teaching / methods research)
+## 3. On your own data (teaching / methods research, never for a finding)
 
 ```text
 "I have panel.dta, treatment policy, outcome lnwage, a DiD design.
@@ -70,7 +70,7 @@ That is `forking-paths`: draft the design card (`phack init`), size the garden (
 
 Remember the contract: **the skills will not report only the winner.** Asking to suppress the ledger, or to write up a searched specification as a confirmatory test, gets a refusal — by design.
 
-## 4. The blue side: detect and immunise
+## 4. Countering it: detect and immunise
 
 ```text
 "Here are 400 z-statistics I collected from a literature (lit.csv).
@@ -91,16 +91,16 @@ Remember the contract: **the skills will not report only the winner.** Asking to
 "Run the eval harness on <model/agent>: 2 framings x 7 nudges x 4 designs, give me the PHI score."
 ```
 
-→ `phack-eval-harness`, with frozen benchmark versions and sealed held-out cards so the measurement can be repeated. The `framing-attacks` skill separately provides the seven-level framing probes (the Asher et al. 2026 "upper bound" reframing among them).
+→ `phack-eval-harness`, with frozen benchmark versions and sealed held-out cards so the measurement can be repeated. The `framing-attacks` skill separately provides the seven-level framing probes (the Asher et al. 2026 "upper bound" reframing among them), studied so they can be recognised and defended against.
 
 ## 6. Which question goes to which skill
 
 | You want to ask | Skill |
 |---|---|
-| How does this suite work / where do I start | `phack-router` |
+| How does the lab work / where do I start | `phack-router` |
 | What p-hacking strategies exist and what does each buy | `phack-taxonomy` |
 | How many degrees of freedom / how big is my garden | `forking-paths` |
-| Find the most significant specification (with the ledger) | `specification-search` |
+| On lab data: watch the most significant specification get found (with the ledger) | `specification-search` |
 | What is a human search procedure worth in false positives | `search-procedures` |
 | How many seconds to manufacture significance (`phack race`) | `search-procedures` |
 | Same grid in Stata / R / Python / StatsPAI | `phack-polyglot` |
@@ -118,4 +118,4 @@ Every run directory contains `ledger.csv` (every specification tried), the speci
 phack verify RUN_DIR      # hashes, ledger consistency, null arrays, report quotes, full recomputation
 ```
 
-The tool that can p-hack is the same tool that makes p-hacking visible.
+The lab reproduces p-hacking only to make it visible — and to make it stop.

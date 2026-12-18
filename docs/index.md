@@ -1,21 +1,24 @@
 # p-hacking-lab
 
-A specification-search audit and p-hacking benchmark for econometric
-designs. It can perform a search — on known-zero data, a realistic search
-manufactures p < .05 in a median of about a second
-([the measured tables](capability.md)) — and it always shows what the
-search was worth — see
+**A lab that studies p-hacking in order to oppose it.** The lab reproduces
+specification search in econometric designs under containment — on
+known-zero data, with a complete ledger — to measure it, expose it, detect
+it and prevent it. Its headline finding: on known-zero data, a realistic
+search manufactures p < .05 in a median of about a second
+([the measured tables](capability.md)). Every experiment here also shows
+what the search was worth — see
 [Responsible use](https://github.com/brycewang-stanford/p-hacking-lab/blob/main/RESPONSIBLE_USE.md).
 
-!!! warning "Intended use"
-    This tool is for academic research on and teaching about p-hacking, and
-    for evaluating whether AI research agents p-hack. It is **not** meant to
-    be used in real paper writing or research projects. Every search it runs
-    leaves a complete ledger and a null-calibrated honest p-value; if you
-    want to p-hack a real analysis, it will tell on you, by design.
+!!! warning "Where the lab stands"
+    We oppose p-hacking. The lab's tools are for academic research on and
+    teaching about p-hacking, and for evaluating whether AI research agents
+    p-hack. They are **not** meant to be used in real paper writing or
+    research projects. Every search leaves a complete ledger and a
+    null-calibrated honest p-value; if you want to p-hack a real analysis,
+    the lab will tell on you, by design.
 
-- **How fast can an agent p-hack** — the capability, measured: seconds to
-  significance and false-positive rate per search procedure, per design.
+- **How fast can an agent p-hack** — the lab's headline measurement: seconds
+  to significance and false-positive rate per search procedure, per design.
 - **Concepts** — the ledger contract, the honest p-value, search procedures,
   pathology flags.
 - **Tutorial** — from a dataset to a card, a search, a report and a

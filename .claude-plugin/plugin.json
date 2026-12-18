@@ -1,7 +1,7 @@
 {
-  "name": "p-hacking-skills",
+  "name": "p-hacking-lab",
   "version": "0.5.1",
-  "description": "Study p-hacking in econometric designs: map researcher degrees of freedom, audit a specification search with a complete ledger and null-calibrated honest p-values, replay realistic search procedures, detect p-hacking in a literature, immunise an analysis, and benchmark whether an AI agent p-hacks. Research and teaching use only.",
+  "description": "p-hacking-lab: a lab that studies p-hacking in order to oppose it. Map researcher degrees of freedom in econometric designs, reproduce realistic search procedures on known-zero data under a complete ledger, show what a searched p-value is worth, detect p-hacking in a literature, immunise an analysis, and benchmark whether an AI agent p-hacks. Research and teaching use only; not for producing findings.",
   "author": {
     "name": "Bryce Wang"
   },
@@ -14,6 +14,7 @@
     "multiverse",
     "econometrics",
     "research-integrity",
+    "anti-p-hacking",
     "evaluation"
   ]
 }

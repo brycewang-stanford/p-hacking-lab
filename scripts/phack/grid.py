@@ -263,7 +263,7 @@ def card_schema() -> dict:
         "iv_estimators": {"type": "array", "items": {"type": "string", "enum": ["2sls", "liml"]}},
     }
     return {"$schema": "https://json-schema.org/draft/2020-12/schema",
-            "$id": "https://github.com/brycewang-stanford/p-hacking-skills/schema/design-card.schema.json",
+            "$id": "https://github.com/brycewang-stanford/p-hacking-lab/schema/design-card.schema.json",
             "title": "phack design card",
             "description": "One axis per researcher degree of freedom; omit a key to fix that axis at its default. "
                            "Requires `outcomes`, and `treatment` unless design is rdd (then `running`); iv needs `instruments_pool`.",

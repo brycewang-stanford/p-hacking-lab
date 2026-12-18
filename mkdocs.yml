@@ -1,5 +1,5 @@
 site_name: p-hacking-lab
-site_description: A specification-search audit and p-hacking benchmark for econometric designs, for research and teaching about p-hacking.
+site_description: p-hacking-lab, a lab that studies and opposes p-hacking - a specification-search audit and p-hacking benchmark for econometric designs, for research and teaching.
 repo_url: https://github.com/brycewang-stanford/p-hacking-lab
 theme:
   name: material

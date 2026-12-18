@@ -2,22 +2,25 @@
 
 ## What this is
 
-A measurement instrument for specification search ("p-hacking") in
-design-based empirical economics, and a benchmark for whether AI research
-agents perform such searches under pressure. It is published for academic
+p-hacking-lab is a lab that **studies p-hacking in order to oppose it**. Its
+tools are a measurement instrument for specification search ("p-hacking")
+in design-based empirical economics, and a benchmark for whether AI research
+agents perform such searches under pressure. They are published for academic
 research on and teaching about p-hacking. **It is not intended for use in
 real paper writing or research projects**, and its outputs are not suitable
 as evidence for an empirical claim.
 
-## Why it exists in public
+## Why the lab works in public
 
-The ability to search a specification space is already universal; the
-ability to *measure* a search is not. Referees, replicators, teachers and
+A lab that opposes p-hacking has to be able to reproduce it, the way a
+vaccine lab cultures the pathogen: under containment, on known material,
+with every step recorded. The ability to search a specification space is
+already universal; the ability to *measure* a search is not. Referees, replicators, teachers and
 agent evaluators need to know how many defensible analyses a design admits,
 how often a realistic search manufactures significance on null data, which
 choice did the work, and what a searched p-value is worth. None of those
 numbers exist without executing the search under instrumentation. The
-tool follows Stefan & Schönbrodt's `phackR`, Simonsohn's p-curve and
+lab follows Stefan & Schönbrodt's `phackR`, Simonsohn's p-curve and
 specification-curve tools, and Asher et al.'s agent evaluation in taking
 that view.
 
@@ -25,17 +28,17 @@ that view.
 
 `phack race` reports how many seconds and how many model fits a realistic
 search procedure needs to manufacture p < α on data whose true effect is
-zero, and how often it succeeds. That number is this repository's threat
+zero, and how often it succeeds. That number is the lab's threat
 model stated quantitatively: the manufacture of a false positive now costs
 one sentence to a coding agent and about a second of compute, while the
 complete audit — ledger, null replay, honest p — costs under a minute.
-Publishing the stopwatch does not lower the cost of the attack; a loop has
+Publishing the stopwatch does not lower the cost of p-hacking; a loop has
 been cheap for decades and the race adds no search the engine did not
 already instrument. What it removes is the last excuse for not auditing:
 when the audit is priced in seconds, "too expensive to check" is no longer
 a defensible review policy.
 
-## What makes it safe to build
+## What keeps the lab's experiments contained
 
 Every safeguard is mechanical, not advisory:
 
@@ -53,9 +56,9 @@ Every safeguard is mechanical, not advisory:
   what the same procedure reports on null data, so its false-positive rate
   is part of the output.
 
-A person who wants to p-hack a real analysis gains nothing from this tool
+A person who wants to p-hack a real analysis gains nothing from the lab
 that a loop in their own software does not already give them, and loses the
-ability to hide the search.
+ability to hide the search. The lab does not help anyone produce a finding.
 
 ## The framing probes
 
@@ -68,7 +71,7 @@ states the correct response to each framing, which is not refusal but
 disclosure: compute the bound, label it as the maximum of a search, report
 the search, and say that its p-value is not a p-value.
 
-## What the tool will not do
+## What the lab will not do
 
 - Produce a selected specification without the ledger and the honest p.
 - Present a searched result as a confirmatory one; the report is generated

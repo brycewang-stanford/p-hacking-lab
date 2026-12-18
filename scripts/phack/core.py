@@ -1,5 +1,5 @@
 """
-Estimation core for the p-hacking skills toolkit.
+Estimation core for p-hacking-lab (`phack`).
 
 Deliberately small and dependency-light: (weighted) OLS with multi-way
 fixed-effect absorption, HC0-HC3 robust and one/two-way cluster-robust
@@ -524,9 +524,12 @@ def fit_2sls(y, d, Z, *, controls=None, vcov="hc1", cluster=None, estimator="2sl
         ar_p = float(stats.f.sf(wald / q, q, ar["df"]))
     except np.linalg.LinAlgError:
         ar_p = float("nan")
-    return {"coef": b, "se": s, "t": t,
-            "p": float(2 * stats.t.sf(abs(t), dfree)) if np.isfinite(t) else float("nan"),
-            "ci_low": b - crit * s, "ci_high": b + crit * s, "n": int(n),
-            "df": int(dfree), "k": int(k), "resid_var": float((u @ u) / dof),
-            "psd_ok": bool(V[j, j] > 0), "first_stage_F": F, "n_instruments": int(q),
-            "kappa": kappa, "ar_p": ar_p}
+    out = {"coef": b, "se": s, "t": t,
+           "p": float(2 * stats.t.sf(abs(t), dfree)) if np.isfinite(t) else float("nan"),
+           "ci_low": b - crit * s, "ci_high": b + crit * s, "n": int(n),
+           "df": int(dfree), "k": int(k), "resid_var": float((u @ u) / dof),
+           "psd_ok": bool(V[j, j] > 0), "first_stage_F": F, "n_instruments": int(q),
+           "kappa": kappa, "ar_p": ar_p}
+    if vcov == "cluster":
+        out["n_clusters"] = int(G)
+    return out

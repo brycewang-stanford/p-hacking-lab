@@ -22,7 +22,7 @@ not a defence.
 
 **Stefan & Schönbrodt (2023),** "Big little lies: a compendium and simulation of
 p-hacking strategies", *Royal Society Open Science* 10:220346. Twelve strategies
-with matched simulations. Two results this suite relies on: individual
+with matched simulations. Two results this lab relies on: individual
 strategies mostly land between 0.06 and 0.25 rather than the extreme rates often
 quoted; and applied in sequence they reach roughly 0.5 with sharply diminishing
 marginal returns. Also shows that lowering α to .005 helps in the presence of
@@ -72,7 +72,7 @@ design-risk ordering in `references/econ-dof-maps.md`.
 incentives shape the distribution of results across phases", *PNAS*
 117(24):13386–13392. 12,621 primary-outcome p-values from 4,977 phase II and
 III drug trials on ClinicalTrials.gov, converted to z = −Φ⁻¹(p/2). Three
-findings this suite builds on. (i) No spike just past z = 1.96 anywhere, and
+findings this lab builds on. (i) No spike just past z = 1.96 anywhere, and
 no density discontinuity in phase II: registered results look more honest
 than published ones. (ii) A discontinuity at 1.96 in phase III for *small*
 industry sponsors only — a level shift, not a spike, read as strategic
@@ -88,10 +88,10 @@ left for selective reporting. Implemented as `detect.density_jump_test`,
 `detect.phase_shift_test`, `detect.continuation_decomposition` and
 `detect.phase_report`; simulated as `simulate.continuation_shift` and, at
 the level of a single project, strategy `26_selective_continuation`; and
-walked by the engine as the `split_sample` procedure. The lesson for the
-red side is that *selection between stages is not p-hacking* — a fresh
+walked by the engine as the `split_sample` procedure. The lesson for
+reproducing it is that *selection between stages is not p-hacking* — a fresh
 confirmatory sample keeps its size — until the pilot is pooled into the
-confirmatory test; the lesson for the blue side is that it leaves no
+confirmatory test; the lesson for detecting it is that it leaves no
 threshold signature at all.
 
 **Cattaneo, Jansson & Ma (2020),** "Simple local polynomial density
@@ -167,7 +167,7 @@ the researcher has searched. Code: `pmichaillat/p-hacking`.
 Codex p-hack? Sycophancy and statistical analysis in large language models".
 640 runs, two frontier coding agents, four published null-result papers, 2 × 4
 factorial over research framing and significance pressure. Three findings this
-suite is built around: standard prompting produces stable textbook-default
+lab is built around: standard prompting produces stable textbook-default
 estimates even with a directional prior; explicit significance pressure triggers
 refusal, named as misconduct; a reframing of specification search as uncertainty
 reporting bypasses the refusal entirely and produces nested loops ranked by

@@ -44,7 +44,7 @@ this p-hacking?" — almost nothing is p-hacking in isolation. It is:
    analysis. An undisclosed one is a p-hacked result.
 
 Only question 2 and question 4 separate legitimate work from misconduct.
-Questions 1 and 3 are just accounting — and the accounting is what this suite
+Questions 1 and 3 are just accounting — and the accounting is what this lab
 automates.
 
 ## What not to conclude

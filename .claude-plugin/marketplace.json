@@ -1,16 +1,16 @@
 {
-  "name": "p-hacking-skills",
+  "name": "p-hacking-lab",
   "owner": {
     "name": "Bryce Wang"
   },
   "metadata": {
-    "description": "Skills for studying p-hacking: specification-search audit, honest inference, detection, immunisation, agent evaluation."
+    "description": "p-hacking-lab: skills from a lab that studies and opposes p-hacking: specification-search audit, honest inference, detection, immunisation, agent evaluation."
   },
   "plugins": [
     {
-      "name": "p-hacking-skills",
+      "name": "p-hacking-lab",
       "source": "./",
-      "description": "Eleven skills (map / red / blue / eval) plus the phack audit engine. Research and teaching use only.",
+      "description": "Eleven skills in four workstreams (map / reproduce / counter / evaluate) plus the phack audit engine. Research and teaching use only.",
       "version": "0.5.1"
     }
   ]

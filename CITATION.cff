@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "p-hacking-lab: a specification-search audit and p-hacking benchmark for econometric designs"
+title: "p-hacking-lab: a lab that studies and opposes p-hacking, with a specification-search audit and p-hacking benchmark for econometric designs"
 message: "If you use this software in research, please cite it."
 type: software
 authors:
@@ -10,7 +10,8 @@ date-released: 2026-09-04
 license: MIT
 repository-code: "https://github.com/brycewang-stanford/p-hacking-lab"
 abstract: >-
-  A toolkit for studying p-hacking in design-based empirical economics: a
+  p-hacking-lab studies p-hacking in order to oppose it. Its toolkit, for
+  design-based empirical economics, comprises a
   specification-search engine that leaves a complete ledger, null-calibrated
   honest p-values for exhaustive and sequential searches, Stata / R / Python /
   StatsPAI runners over the same grid, a detection battery, and a benchmark

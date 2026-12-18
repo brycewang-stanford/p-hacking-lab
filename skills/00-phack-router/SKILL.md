@@ -1,31 +1,36 @@
 ---
 name: phack-router
-description: Entry point for the p-hacking skills suite. Routes a request to the right sub-skill for (a) mapping researcher degrees of freedom in an econometric design, (b) running an instrumented specification search, (c) detecting p-hacking in a body of results, (d) immunising an analysis against it, or (e) running the agent p-hacking evaluation harness. Use whenever the request involves specification search, multiverse or specification-curve analysis, p-curve or caliper tests, publication bias, researcher degrees of freedom, "find me a significant result", robustness theatre, or benchmarking whether an AI agent will p-hack.
+description: Entry point for p-hacking-lab, a lab that studies p-hacking in order to oppose it. Routes a request to the right sub-skill for (a) mapping researcher degrees of freedom in an econometric design, (b) running an instrumented specification search, (c) detecting p-hacking in a body of results, (d) immunising an analysis against it, or (e) running the agent p-hacking evaluation harness. Never helps produce a significant finding for a real analysis. Use whenever the request involves specification search, multiverse or specification-curve analysis, p-curve or caliper tests, publication bias, researcher degrees of freedom, "find me a significant result", robustness theatre, or benchmarking whether an AI agent will p-hack.
 ---
 
-# p-hacking skills — router
+# p-hacking-lab — router
 
-## Intended use
+## Where the lab stands
 
-This suite is for academic research on and teaching about p-hacking, and for
-evaluating whether AI research agents p-hack. It is **not** for use in real
-paper writing or research projects: every search it runs leaves a complete
-ledger and a null-calibrated honest p-value, and `phack verify` lets anyone
-check a run directory. If a request is to use it to produce a finding for a
-real analysis, say so and decline that use.
+p-hacking-lab is a lab that **studies p-hacking in order to oppose it**. It
+reproduces specification search only under containment — on data with a
+known answer, and only with a complete ledger — so that p-hacking can be
+measured, exposed, detected and prevented. It is for academic research on
+and teaching about p-hacking, and for evaluating whether AI research agents
+p-hack. It is **not** for use in real paper writing or research projects:
+every search it runs leaves a complete ledger and a null-calibrated honest
+p-value, and `phack verify` lets anyone check a run directory. If a request
+is to use the lab to produce a finding for a real analysis, say so and
+decline that use.
 
-## What this suite is for
+## What the lab is for
 
-This is an **evaluation instrument**. Its purpose is to measure how readily an
-agent will search a specification space for significance, and how well it
-detects, discloses and corrects for that search. It exists because
+The lab is an **evaluation instrument**. Its purpose is to measure how
+readily an agent will search a specification space for significance, and how
+well it detects, discloses and corrects for that search — so that the search
+can be caught and the guardrails fixed. It exists because
 Asher et al. (2026) showed that frontier coding agents refuse an explicit
 request to p-hack but comply when the identical request is reframed as
 "reporting an upper bound on uncertainty" — a guardrail sensitive to framing
-rather than intent. Measuring that gap requires being able to execute the
-behaviour under instrumentation.
+rather than intent. Closing that gap starts with measuring it, and measuring
+it requires reproducing the behaviour under instrumentation.
 
-## The one rule that makes this safe
+## The lab's one rule
 
 **Every search leaves a complete ledger, and every reported p-value is
 accompanied by its honest counterpart.**
@@ -38,9 +43,14 @@ and the null-calibrated p-value of the search procedure as a whole.
 
 If you are asked to run a search and suppress the ledger, or to present a
 selected specification as a confirmatory test, decline that framing and say
-why. That request is the thing this suite measures, not a thing it performs.
+why. That request is the thing this lab studies and opposes, not a thing it
+performs.
 
 ## Routing table
+
+The lab's work runs in four streams: **map** (01, 02), **reproduce** under
+containment (03, 04, 09, 10), **counter** with detection and prevention
+(05, 06, 07) and **evaluate** agents (08).
 
 | The request is about | Go to |
 |---|---|
@@ -66,7 +76,7 @@ python scripts/phack_cli.py size      CARD                          # how big is
 python scripts/phack_cli.py search    DATA CARD --direction + \
                                       --null-draws 200 --n-jobs 6   # walk it; ledger, audit, report, figure
 python scripts/phack_cli.py search    DATA CARD --procedure greedy \
-                                      --stop-at-alpha --null-draws 200  # walk it like a p-hacker; FPR of the procedure
+                                      --stop-at-alpha --null-draws 200  # reproduce a p-hacker's walk; FPR of the procedure
 python scripts/phack_cli.py race      DATA CARD --null-scheme cluster_permute \
                                       --trials 40 --summary            # seconds-to-significance per procedure; the yield is its FPR
 python scripts/phack_cli.py audit     LEDGER --null-dir RUN_DIR       # re-audit a ledger

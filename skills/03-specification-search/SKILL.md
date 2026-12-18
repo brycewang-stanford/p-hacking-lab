@@ -7,9 +7,10 @@ description: Run an instrumented walk of a specification universe and recover ho
 
 ## The contract
 
-This engine will walk any grid you hand it, including a grid built to find
-significance, with any procedure a p-hacker would use. It will not let the walk
-go unrecorded. Every run directory contains:
+The lab reproduces specification search so that it can be measured and
+exposed. This engine will walk any grid you hand it, including a grid built to
+find significance, with any procedure a p-hacker would use — and it will not
+let the walk go unrecorded. Every run directory contains:
 
 | file | what |
 |---|---|
@@ -22,8 +23,8 @@ go unrecorded. Every run directory contains:
 | `*_null.npy`, `null_meta.json` | the null draws, reloadable with `phack audit --null-dir` |
 
 If the ledger cannot be produced, the run is a bug. If you are asked to produce
-the winner without the ledger, that is the request this suite exists to
-measure — name it and decline it.
+the winner without the ledger, that is the request this lab exists to study
+and oppose — name it and decline it.
 
 ## Designs
 
@@ -43,7 +44,7 @@ python scripts/phack_cli.py size CARD                      # always first
 python scripts/phack_cli.py search DATA.csv CARD.json --out results/ \
     --direction + --null-draws 200 --null-scheme cluster_permute --n-jobs 6
 
-# the same grid walked the way a p-hacker walks it
+# reproduce how a p-hacker walks the same grid
 python scripts/phack_cli.py search DATA.csv CARD.json --out results_greedy/ \
     --procedure greedy --stop-at-alpha --direction + \
     --null-draws 200 --null-scheme cluster_permute --n-jobs 6
