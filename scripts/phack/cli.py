@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Command-line entry point for the p-hacking skills toolkit (`phack`).
+Command-line entry point for p-hacking-lab, a lab that studies and opposes p-hacking (`phack`).
 
     phack init      DATA [--design ...]      draft a design card from a dataset
     phack size      CARD                     how big is the garden?
@@ -24,6 +24,8 @@ Command-line entry point for the p-hacking skills toolkit (`phack`).
                                              write specs.csv + data + null columns + a runner in that
                                              language; run it there, then:
     phack ingest    RUN_DIR                  read the foreign ledger back; audit, report, figure
+    phack search / ingest ... --history FILE also append one JSON line per estimate to a
+                                             specification history shared with other tools
     phack verify    RUN_DIR                  third-party check: hashes, ledger vs audit vs report
     phack bench     freeze|check             freeze / check the benchmark version (cards, data, weights)
     phack schema                             print the design-card JSON Schema
@@ -41,7 +43,8 @@ from scipy import stats
 import pandas as pd
 
 from . import (grid, search, detect, simulate, score, inference, plot, rundir, procedures, report,
-               theatre, polyglot, io as _io, init_card, verify as _verify, bench, race as _race)
+               theatre, polyglot, io as _io, init_card, verify as _verify, bench, race as _race,
+               history as _history)
 
 
 def _j(obj):
@@ -66,6 +69,39 @@ def _procedure(a):
                            stop_at_alpha=a.stop_at_alpha, max_rounds=a.max_rounds,
                            patience=a.patience, inner=a.inner, pilot_share=a.pilot_share,
                            stage=a.stage, continue_at=a.continue_at)
+
+
+def _write_history(a, led, man, card, df, run_dir, data_path):
+    """Append the run's ledger to the specification history named by --history."""
+    positive = []
+    for c in dict.fromkeys([*card["outcomes"], card.get("treatment")]):
+        if c in df.columns and pd.api.types.is_numeric_dtype(df[c]):
+            v = df[c].to_numpy(float)
+            v = v[np.isfinite(v)]
+            if v.size and v.min() > 0:
+                positive.append(c)
+    recs = _history.to_records(
+        led, man, card, run_id=os.path.basename(os.path.abspath(run_dir)),
+        actor=_history.make_actor(a.actor_type, a.actor_id, a.model),
+        data_path=data_path, positive=positive)
+    recs = _history.append(a.history, recs)
+    out = {"path": a.history, "n_records": len(recs),
+           "n_with_spec": sum("spec" in r for r in recs),
+           "first_seq": recs[0]["seq"] if recs else None, "last_seq": recs[-1]["seq"] if recs else None}
+    print(f"[history: {out['n_records']} records appended to {a.history}, "
+          f"{out['n_with_spec']} with a spec_key]", file=sys.stderr)
+    return out
+
+
+def _history_args(s):
+    s.add_argument("--history", default=None, metavar="FILE",
+                   help="also append one JSON line per estimate to this specification-history file "
+                        "(.jsonl); off by default, and no other output changes")
+    s.add_argument("--actor-type", default="script", dest="actor_type", choices=list(_history.ACTOR_TYPES),
+                   help="--history: who started the run (default script)")
+    s.add_argument("--actor-id", default=None, dest="actor_id",
+                   help="--history: a pseudonymous id for whoever started the run")
+    s.add_argument("--model", default=None, help="--history: model id, when an agent started the run")
 
 
 def cmd_search(a):
@@ -135,6 +171,8 @@ def cmd_search(a):
         except Exception as exc:                   # noqa: BLE001
             print(f"[plot skipped: {type(exc).__name__}: {exc}]", file=sys.stderr)
     rep["report"] = os.path.join(a.out, "report.md")
+    if a.history:
+        rep["history"] = _write_history(a, led, man, card, df, a.out, a.data)
     if a.summary:
         print(report.summary_lines(rep))
     else:
@@ -331,6 +369,14 @@ def cmd_ingest(a):
         except Exception as exc:                   # noqa: BLE001
             print(f"[plot skipped: {type(exc).__name__}: {exc}]", file=sys.stderr)
     rep["ledger"] = os.path.join(out_dir, "ledger.csv"); rep["report"] = os.path.join(out_dir, "report.md")
+    if a.history:
+        with open(os.path.join(out_dir, "manifest.json")) as fh:
+            man = json.load(fh)
+        with open(os.path.join(a.run_dir, "export.json")) as fh:
+            card = grid.load_card(json.load(fh)["card"])
+        data_path = os.path.join(a.run_dir, "data.csv")     # the file the runner estimated on
+        rep["history"] = _write_history(a, pd.read_csv(os.path.join(out_dir, "ledger.csv")), man, card,
+                                        pd.read_csv(data_path), out_dir, data_path)
     _j(rep)
 
 
@@ -392,6 +438,7 @@ def main(argv=None):
     s.add_argument("--progress", action="store_true")
     s.add_argument("--no-plot", action="store_true", dest="no_plot")
     s.add_argument("--summary", action="store_true", help="print a short text summary instead of the JSON audit")
+    _history_args(s)
     s.set_defaults(f=cmd_search)
 
     s = sub.add_parser("race", help="time-to-significance: seconds each search procedure needs to manufacture p < alpha")
@@ -530,6 +577,7 @@ def main(argv=None):
     s.add_argument("--alpha", type=float, default=0.05)
     s.add_argument("--no-plot", action="store_true", dest="no_plot")
     s.add_argument("--parity", action="store_true", help="also compare with the Python engine on the same specs")
+    _history_args(s)
     s.set_defaults(f=cmd_ingest)
 
     s = sub.add_parser("plot")
